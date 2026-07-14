@@ -91,7 +91,6 @@
         const colors = ["#FF3F8E", "#04C2C9", "#2E55C1", "#F9D423"];
 
         let particles = [];
-        // Center the initial explosions before the user moves their mouse
         let mousePos = { x: window.innerWidth / 2, y: window.innerHeight / 2 };
 
         class Particle {
@@ -107,7 +106,7 @@
             update() {
                 this.x += this.speedX;
                 this.y += this.speedY;
-                this.size *= 0.98; // Shrink over time
+                this.size *= 0.98; 
             }
 
             draw() {
@@ -152,15 +151,12 @@
             mousePos.y = event.clientY;
         }
 
-        // Initialize
         resizeCanvas();
         animate();
 
-        // Event listeners
         window.addEventListener("resize", resizeCanvas);
         window.addEventListener("mousemove", handleMouseMove);
 
-        // Create explosions at intervals on the mouse position
         setInterval(() => {
             createExplosion(mousePos.x, mousePos.y);
         }, 50);
